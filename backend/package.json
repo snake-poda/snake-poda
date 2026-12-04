@@ -1,0 +1,26 @@
+{
+  "name": "snake-poda-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de SNAKE PODA (Node.js + Express + PostgreSQL)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "db:init": "node --env-file-if-exists=.env scripts/db.js init",
+    "db:verificar": "node --env-file-if-exists=.env scripts/db.js verificar",
+    "test": "node scripts/probar.js",
+    "demo": "node --env-file-if-exists=.env scripts/demo.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
+}
