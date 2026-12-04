@@ -1,0 +1,38 @@
+# Entorno local con contenedores (UT6): API + PostgreSQL, aislados del resto de la máquina.
+#   docker compose up --build
+# PostgreSQL queda en el puerto 5433 para no chocar con un PostgreSQL ya instalado (5432).
+# Al crearse por primera vez, el contenedor ejecuta sql/01_esquema.sql y sql/02_datos.sql.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: snakepoda
+      POSTGRES_PASSWORD: snakepoda
+      POSTGRES_DB: snakepoda
+    ports:
+      - "5433:5432"
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+      - ./sql/01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ./sql/02_datos.sql:/docker-entrypoint-initdb.d/02_datos.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snakepoda -d snakepoda"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://snakepoda:snakepoda@db:5432/snakepoda
+      JWT_SECRET: solo-para-desarrollo-local-cambiar-en-produccion
+      CORS_ORIGIN: http://localhost:5173,http://localhost:5174
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos-postgres:
