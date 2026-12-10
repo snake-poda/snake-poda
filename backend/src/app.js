@@ -11,6 +11,8 @@ import solicitudes from './rutas/solicitudes.js'
 const app = express()
 
 app.disable('x-powered-by')
+// Detrás de Cloudflare y Vercel: así req.ip es la IP real del cliente y la auditoría la guarda bien.
+app.set('trust proxy', true)
 app.use(
   cors({
     origin: config.corsOrigenes,

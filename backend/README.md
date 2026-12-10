@@ -57,6 +57,14 @@ docker compose up --build
 
 Levanta PostgreSQL (en el puerto **5433**, para no chocar con uno ya instalado) y la API en el 3000. Las tablas y los datos iniciales se crean solos la primera vez.
 
+## Despliegue en Vercel (producción)
+
+- `api/index.js` exporta la app de Express como función serverless y `vercel.json` redirige todo a ella. `server.js` solo se usa en local y Docker.
+- En Vercel, el *Root Directory* del proyecto es `backend`.
+- Variables de entorno (Settings → Environment Variables; nunca en el repositorio): `DATABASE_URL` (Neon, con `?sslmode=require` y host *pooler*), `JWT_SECRET` (32+ caracteres aleatorios) y `CORS_ORIGIN` (dominio del frontend, con `https://`).
+- Dominio de la API: `apisnake.modaldevj.com` (Settings → Domains). Comprobar con https://apisnake.modaldevj.com/api/salud
+- La base de Neon se crea ejecutando `sql/01_esquema.sql` (y `02_datos.sql` para los datos iniciales) en el SQL Editor.
+
 ## Conectar el frontend
 
 En la raíz del proyecto (frontend), crea `.env.local` con:
