@@ -4,7 +4,7 @@ import { config } from './config.js'
 import { manejarErrores, rutaNoEncontrada } from './errores.js'
 import auth from './rutas/auth.js'
 import catalogo from './rutas/catalogo.js'
-import salud from './rutas/salud.js'
+import salud from './rutas/salud.js' 
 import simulaciones from './rutas/simulaciones.js'
 import solicitudes from './rutas/solicitudes.js'
 
