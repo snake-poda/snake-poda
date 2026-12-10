@@ -1,0 +1,8 @@
+node_modules
+.env
+*.log
+# Base de datos temporal de "npm test"
+.pgprueba
+.neon
+.env.local
+.env.vercel
